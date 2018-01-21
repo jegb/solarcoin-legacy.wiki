@@ -6,7 +6,7 @@ Install on a beefy uSD card (16Gb is good) with [Etcher](https://etcher.io/)
 
 ### 2 - SSH INTO ROCK AND UPDATE SYSTEM
 From a terminal in your machine (I assume you know this is all cli):
->ssh@your_rock64_ipaddress
+>ssh rock64@your_rock64_ipaddress
 
 For Rock64 the username/password: rock64/rock64, use this password and accept to save credentials on your keychain.
 Update, upgrade and install dependencies:
@@ -145,10 +145,10 @@ Hit CTRL+X, Y and Enter to save the file and launch service finally:
 That is it; you now have a SolarCoin functional node on your Rock64.  
 
 ### Other things you could do next:
--Secure your wallet, encryption
--Wallet moved to usb, usb auto-mount, regular backups with cronjob. Read USB Wallet in [Lpninja's guide](https://github.com/Scalextrix/SolarCoin-Raspberry-Pi-Node/blob/master/StorageonUSBforROKOS.md)
--Service to autostart daemon in case power down
--Staking! send some SLRs from an exchange and get some interest return.
+* Secure your wallet, encryption
+* Wallet moved to usb, usb auto-mount, regular backups with cronjob. Read USB Wallet in [Lpninja's guide](https://github.com/Scalextrix/SolarCoin-Raspberry-Pi-Node/blob/master/StorageonUSBforROKOS.md)
+* Service to autostart daemon in case power down
+* Staking! send some SLRs from an exchange and get some interest return.
 
 Thanks to [Scalextrix](https://github.com/Scalextrix/SolarCoin-Raspberry-Pi-Node) and SolarCoin Community for the support!
 
