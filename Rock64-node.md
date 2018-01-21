@@ -32,7 +32,7 @@ CTRL+X, Enter & Y to save
 
 ** you will lose connection, thats ok, log back in to continue via ssh **
 
-### 3- INSTALL SolarCoin ON:
+### 3- INSTALL SolarCoin:
 
 > cd
 
