@@ -1,7 +1,7 @@
 # Variant to install SolarCoin node on Rock64 (Pine64 SBC)
 
 ### 1 - INSTALL SYSTEM ON ROCK64
-Download from [Rock64](https://github.com/ayufan-rock64/linux-build/releases/download/0.5.15/xenial-minimal-rock64-0.5.15-136-arm64.img.xz)
+Download xenial ubuntu from [ayufan-rock64](https://github.com/ayufan-rock64/linux-build/releases/download/0.5.15/xenial-minimal-rock64-0.5.15-136-arm64.img.xz)
 Install on a beefy uSD card (16Gb is good) with [Etcher](https://etcher.io/)
 
 ### 2 - SSH INTO ROCK AND UPDATE SYSTEM
