@@ -25,6 +25,16 @@ if you don't know which is your rock64 ip address try this from another computer
 
 which will enumerate the hosts in your local network (presuming your network subdomain is xxx.xxx.1.xxx).
 
+    Starting Nmap 7.60 ( https://nmap.org ) at 2018-03-07 20:02 CET
+    Nmap scan report for router.asus.com (192.168.1.1)
+    Host is up (0.0026s latency).
+    Nmap scan report for rock64 (192.168.1.155)
+    Host is up (0.011s latency).
+
+Lets rock !
+
+![](https://github.com/jegb/solarcoin-legacy/blob/master/lets_rock.png)
+
 # Install dependencies
     sudo apt-get install libqrencode-dev libqt5webkit5-dev qt5-qmake libqt5gui5 
     libqt5core5a libqt5dbus5 qttools5-dev-tools libminiupnpc-dev libdb4.8++ 
