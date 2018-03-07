@@ -1,24 +1,24 @@
 # Install Armbian
 
-Download, expand, and Flash the img contained here [this image](https://dl.armbian.com/rock64/Ubuntu_xenial_default_nightly.7z) over a uSD card with Etcher. 
-I had tried several images, and this one was the result of many tests. If you decide to use something different than this (Armbian_5.34.171121_Rock64_Ubuntu_xenial_default_4.4.77.img) you are on your own!
+Download, expand, and Flash the img contained in [this image](https://dl.armbian.com/rock64/Ubuntu_xenial_default_nightly.7z) over a uSD card with Etcher. 
+I had tried several images, and this one was the result of many tests. If you decide to use something different than this (Armbian_5.34.171121_Rock64_Ubuntu_xenial_default_4.4.77.img) and it works, I would like to hear !
 
 configure new root password (default root/1234). Skip setting up more users.
-`sudo apt-get update`
-`sudo apt-get upgrade`
-`sudo apt-get install dialog tasksel`
+`sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install dialog tasksel`
 
 # Setup Lubuntu Desktop.
-sudo reboot
+`sudo reboot`
 
-Login
+Login as root
 
-Next over ssh or locally on the terminal complete installation steps. If you login via ssh, remember the user is root and the new password is the one you set in first place.
+Over ssh or locally on the terminal complete installation steps. If you login via ssh, remember the user is root and the new password is the one you set in first step.
 
-ssh root@your_rock64_ipaddress
+`ssh root@your_rock64_ipaddress`
 
 # Install dependencies
-sudo apt-get install libqrencode-dev libqt5webkit5-dev qt5-qmake libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev-tools libminiupnpc-dev libdb4.8++ libdb5.3++-dev git rng-tools -y libleveldb1v5
+`sudo apt-get install libqrencode-dev libqt5webkit5-dev qt5-qmake libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev-tools libminiupnpc-dev libdb4.8++ libdb5.3++-dev git rng-tools -y libleveldb1v5`
 
 sudo nano /etc/default/rng-tools
 
