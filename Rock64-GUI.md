@@ -4,9 +4,9 @@ Download, expand, and Flash the img contained here [this image](https://dl.armbi
 I had tried several images, and this one was the result of many tests. If you decide to use something different than this (Armbian_5.34.171121_Rock64_Ubuntu_xenial_default_4.4.77.img) you are on your own!
 
 configure new root password (default root/1234). Skip setting up more users.
-sudo apt-get update
-sudo apt-get upgrade
-sudo apt-get install dialog tasksel
+`sudo apt-get update`
+`sudo apt-get upgrade`
+`sudo apt-get install dialog tasksel`
 
 # Setup Lubuntu Desktop.
 sudo reboot
