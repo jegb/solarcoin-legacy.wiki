@@ -1,6 +1,6 @@
 # Install Armbian on Rock64
 
-Download, expand, and Flash the img contained in [this image](https://dl.armbian.com/rock64/Ubuntu_xenial_default_nightly.7z) over a uSD card with Etcher. 
+Download, expand, and Flash the img contained in [this zip file](https://dl.armbian.com/rock64/Ubuntu_xenial_default_nightly.7z) over a uSD card with Etcher. 
 I had tried several images, and this one was the result of many tests. If you decide to use something different than this (Armbian_5.34.171121_Rock64_Ubuntu_xenial_default_4.4.77.img) and it works, I would like to hear !
 
 Over ssh or locally on the terminal complete installation steps. 
@@ -41,9 +41,7 @@ Login as root or rock64
 
 # Install dependencies
 
-    sudo apt-get install libqrencode-dev libqt5webkit5-dev qt5-qmake libqt5gui5 
-    libqt5core5a libqt5dbus5 qttools5-dev-tools libminiupnpc-dev libdb4.8++ 
-    libdb5.3++-dev git rng-tools -y libleveldb1v5
+    sudo apt-get install libqrencode-dev libqt5webkit5-dev qt5-qmake libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev-tools libminiupnpc-dev libdb4.8++ libdb5.3++-dev git rng-tools -y libleveldb1v5
 
     sudo nano /etc/default/rng-tools
 
@@ -64,7 +62,7 @@ Clone the SolarCoin Github, compile and install the client / node with following
 
     nano solarcoin-legacy/src/net.cpp
 
-Edit the line that reads 
+Search with Ctrl+W the line that contains,
 
     array<int, THREAD_MAX> vnThreadsRunning;
 
@@ -74,13 +72,42 @@ and replace it for :
 
 CTRL+X, Y and ENTER to save the changes
 
+Now, fixing the libleveldb dependency:
+
+Getting lib leveldb, 
+
+    git clone https://github.com/google/leveldb.git
+
+    make
+
+Fix dependency from local to system :
+
+    nano solarcoin-legacy/src/makefile.unix
+
+and fix this section in line 146 (you can pick this file from this repo):
+
+    LIBS += $(CURDIR)/leveldb/libleveldb.a $(CURDIR)/leveldb/libmemenv.a
+    DEFS += $(addprefix -I,$(CURDIR)/leveldb/include)
+    DEFS += $(addprefix -I,$(CURDIR)/leveldb/helpers)
+
+replacing for:
+    
+    LIB_LEVELDB_DIR=/usr/local/lib
+    LIBS += $(LIB_LEVELDB_DIR)/libleveldb.a $(LIB_LEVELDB_DIR)/libmemenv.a
+    DEFS += $(addprefix -I,$(LIB_LEVELDB_DIR)/include)
+    DEFS += $(addprefix -I,$(LIB_LEVELDB_DIR)/helpers)
+
+CTRL+X, Y and ENTER to save the changes
+
     cd solarcoin-legacy
 
     qmake -qt=qt5
 
+ignore few warnings ...
+
     make
 
-NOTE: ** This is going to take a long time, go and prepare an espresso or two **
+NOTE: ** This is going to take a long time, go and get a latte **
 
     sudo install -m 755 solarcoin-qt /usr/local/bin/solarcoin-qt
 
