@@ -1,4 +1,8 @@
-# Install Armbian, flash this image over a uSD card with Etcher.
+# Install Armbian
+
+Download, expand, and Flash the img contained here [this image](https://dl.armbian.com/rock64/Ubuntu_xenial_default_nightly.7z) over a uSD card with Etcher. 
+I had tried several images, and this one was the result of many tests. If you decide to use something different than this (Armbian_5.34.171121_Rock64_Ubuntu_xenial_default_4.4.77.img) you are on your own!
+
 configure new root password (default root/1234). Skip setting up more users.
 sudo apt-get update
 sudo apt-get upgrade
