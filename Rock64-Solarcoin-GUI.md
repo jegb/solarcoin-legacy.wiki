@@ -77,8 +77,11 @@ Now, fixing the libleveldb dependency:
 Getting lib leveldb, 
 
     git clone https://github.com/google/leveldb.git
-
     make
+    scp out-static/lib* out-shared/lib* /usr/local/lib/
+    cd include/
+    scp -r leveldb /usr/local/include/
+    ldconfig
 
 Fix dependency from local to system :
 
