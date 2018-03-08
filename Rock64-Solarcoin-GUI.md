@@ -33,6 +33,8 @@ Replace default password root/1234 password for something less obvious. Skip set
 
     tasksel
 
+Scroll down the list and select "Lubuntu Desktop".
+
 ![](https://github.com/jegb/solarcoin-legacy/blob/master/lubuntu_tasksel.png)
 
     sudo reboot
