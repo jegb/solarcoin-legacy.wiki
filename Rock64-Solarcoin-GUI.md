@@ -79,6 +79,7 @@ Now, fixing the libleveldb dependency:
 Getting lib leveldb, 
 
     git clone https://github.com/google/leveldb.git
+    cd leveldb
     make
     scp out-static/lib* out-shared/lib* /usr/local/lib/
     cd include/
@@ -87,7 +88,8 @@ Getting lib leveldb,
 
 Fix dependency from local to system :
 
-    nano solarcoin-legacy/src/makefile.unix
+    cd /root/solarcoin-legacy/
+    nano src/makefile.unix
 
 and fix this section in line 146 (you can pick this file from this repo):
 
@@ -104,12 +106,19 @@ replacing for:
 
 CTRL+X, Y and ENTER to save the changes
 
-    cd solarcoin-legacy
-
     qmake -qt=qt5
 
 ignore few warnings ...
 
+    nano Makefile
+
+Patch this file adding these references to leveldb new location, replace the the references in both lines (note I just clipped the line shorter, leave the rest same):
+
+    INCPATH       = -Isrc -Isrc/json -Isrc/qt -I/usr/local/lib/include -I/usr/local/helpers 
+and below
+    LIBS          = $(SUBLIBS) -lqrencode -lminiupnpc /usr/local/lib/libleveldb.a /usr/local/lib/libmemenv.a
+    
+CTRL+X, Y and ENTER to save the changes
     make
 
 NOTE: ** This is going to take a long time, go and get a latte **
