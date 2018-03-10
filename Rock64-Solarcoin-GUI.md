@@ -116,9 +116,11 @@ Patch this file adding these references to leveldb new location, replace the the
 
     INCPATH       = -Isrc -Isrc/json -Isrc/qt -I/usr/local/lib/include -I/usr/local/helpers 
 and below
+
     LIBS          = $(SUBLIBS) -lqrencode -lminiupnpc /usr/local/lib/libleveldb.a /usr/local/lib/libmemenv.a
     
 CTRL+X, Y and ENTER to save the changes
+
     make
 
 NOTE: ** This is going to take a long time, go and get a latte **
