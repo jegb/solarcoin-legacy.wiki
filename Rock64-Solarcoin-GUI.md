@@ -43,7 +43,7 @@ Login as root or rock64
 
 # Install dependencies
 
-    sudo apt-get install libqrencode-dev libqt5webkit5-dev qt5-qmake libqt5gui5 libquazip5-dev libqt5core5a libqt5dbus5 qttools5-dev-tools libminiupnpc-dev libdb4.8++ libdb5.3++-dev git rng-tools -y libleveldb1v5
+    sudo apt-get install libqrencode-dev libqt5webkit5-dev qt5-qmake qtbase5-dev libqt5gui5 libquazip5-dev libquazip5-1 libqt5core5a libqt5dbus5 qttools5-dev-tools libminiupnpc-dev libdb4.8++ libdb5.3++-dev git rng-tools -y libleveldb1v5
 
     sudo nano /etc/default/rng-tools
 
@@ -123,7 +123,9 @@ CTRL+X, Y and ENTER to save the changes
 
     make
 
-NOTE: ** This is going to take a long time, go and get a latte **
+NOTE: building this currently is blocked by [this bug](https://bugreports.qt.io/browse/QTBUG-65103?attachmentSortBy=dateTime).
+
+Once sorting the workaround, will continue from here.......
 
     sudo install -m 755 solarcoin-qt /usr/local/bin/solarcoin-qt
 
