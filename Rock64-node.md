@@ -41,7 +41,7 @@ CTRL+X, Enter & Y to save
     cd solarcoin/src
     sudo make -f makefile.unix -e PIE=1
 
-NOTE: ** This is going to take a long time, go and brew some nice coffee**
+NOTE:  This is going to take a some time, go and brew some nice coffee
 
    sudo strip solarcoind
    hardening-check solarcoind
