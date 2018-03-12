@@ -69,8 +69,8 @@ Error: To use solarcoind, you must set a rpcpassword in the configuration file:
 
 It is recommended you use the following random password:
 
-   rpcuser=solarcoinrpc
-   rpcpassword=**longpasswordhere**
+    rpcuser=solarcoinrpc
+    rpcpassword=**longpasswordhere**
 
 (you do not need to remember this password)
 
