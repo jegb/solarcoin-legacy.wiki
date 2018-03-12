@@ -5,77 +5,72 @@ Download xenial ubuntu from [ayufan-rock64](https://github.com/ayufan-rock64/lin
 Install on a beefy uSD card (16Gb is good) with [Etcher](https://etcher.io/)
 
 ### 2 - SSH INTO ROCK AND UPDATE SYSTEM
-From a terminal in your machine (I assume you know this is all cli):
->ssh rock64@your_rock64_ipaddress
+From a terminal in your machine :
+
+    ssh rock64@your_rock64_ipaddress
 
 For Rock64 the username/password: rock64/rock64, use this password and accept to save credentials on your keychain.
 Update, upgrade and install dependencies:
 
-> sudo apt-get update
-> sudo apt-get upgrade -y
-> sudo apt-get install autoconf libevent-dev libtool libssl-dev libboost-all-dev libminiupnpc-dev libdb-dev libdb4.8++ libdb5.3++-dev git hardening-includes rng-tools -y libleveldb1v5
+    sudo apt-get update
+    sudo apt-get upgrade -y
+    sudo apt-get install autoconf libevent-dev libtool libssl-dev libboost-all-dev libminiupnpc-dev libdb-dev libdb4.8++ libdb5.3++-dev git hardening-includes rng-tools -y libleveldb1v5
 
 About Swap: Comparing to the RPi3, in the Rock64 we have 4Gb, so no need for swapping, check it out:
-> free -m
+
+    free -m
 
 Modify rng-tools in the configuration file:
 
-> sudo nano /etc/default/rng-tools
+    sudo nano /etc/default/rng-tools
 
 uncomment (remove the # symbol) from this line
 
-HRNGDEVICE=/dev/hwrng
+    HRNGDEVICE=/dev/hwrng
 
 CTRL+X, Enter & Y to save
 
-> sudo reboot  
+    sudo reboot  
 
 ** you will lose connection, thats ok, log back in to continue via ssh **
 
 ### 3- INSTALL SolarCoin:
 
-> cd
-
-> git clone https://github.com/jegb/solarcoin-legacy.git
-
-> cd solarcoin/src
-
-> sudo make -f makefile.unix -e PIE=1
+    cd
+    git clone https://github.com/jegb/solarcoin-legacy.git
+    cd solarcoin/src
+    sudo make -f makefile.unix -e PIE=1
 
 NOTE: ** This is going to take a long time, go and brew some nice coffee**
 
-> sudo strip solarcoind
-
-> hardening-check solarcoind
+   sudo strip solarcoind
+   hardening-check solarcoind
 
 The output should look like:
 
- > Position Independent Executable: yes
->  
->  Stack protected: yes
->  
->  Fortify Source functions: yes (some protected functions found)
->  
->  Read-only relocations: yes
->  
->  Immediate binding: yes**
+    Position Independent Executable: yes
+    Stack protected: yes
+    Fortify Source functions: yes (some protected functions found)
+    Read-only relocations: yes
+    Immediate binding: yes**
 
 Now install the daemon system wide:
-> sudo install -m 755 solarcoind /usr/local/bin/solarcoind
+
+    sudo install -m 755 solarcoind /usr/local/bin/solarcoind
 
 ### 4- Start the SolarCoin daemon:
 Launching this daemon complains lacking the configuration file:
-> solarcoind
+
+    solarcoind
 
 Error: To use solarcoind, you must set a rpcpassword in the configuration file:
 
-/home/rock64/solarcoin/src/solarcoin.conf
+    /home/rock64/solarcoin/src/solarcoin.conf
 
 It is recommended you use the following random password:
 
-rpcuser=solarcoinrpc
-
-rpcpassword=**longpasswordhere**
+   rpcuser=solarcoinrpc
+   rpcpassword=**longpasswordhere**
 
 (you do not need to remember this password)
 
@@ -85,57 +80,50 @@ NOTE  ** Creates a new directory  /home/rock64/.solarcoin  which will contain yo
 
 Edit solarcoin.conf file now:
 
-> cd .solarcoin
-
-> sudo nano solarcoin.conf
+    cd .solarcoin
+    sudo nano solarcoin.conf
 
 Add these lines :
 
-> addnode=162.243.214.120
-
-> server=1
-
-> daemon=1
-
-> rpcuser=solarcoinrpc
-
-> rpcpassword= ** enter a secure password **
-
-> listen=1 
+   addnode=162.243.214.120
+   server=1
+   daemon=1
+   rpcuser=solarcoinrpc
+   rpcpassword= ** enter a secure password **
+   listen=1 
 
 Hit CTRL+X, Y and Enter to save the file and launch service finally:
 
-> solarcoind
+   solarcoind
 
 5- SolarCoin status (use help to find all [commands](https://github.com/Scalextrix/SolarCoin-Raspberry-Pi-Node/blob/master/Useful-SolarCoin-Daemon-Commands.md)):
 
-> solarcoind getinfo
-
-> {
->     "version" : "v2.1.8.0",
->     "protocolversion" : 70005,
->     "walletversion" : 60001,
->     "balance" : 0.00000000,
->     "newmint" : 0.00000000,
->     "stake" : 0.00000000,
->     "blocks" : 0,
->     "timeoffset" : 0,
->     "connections" : 0,
->     "proxy" : "",
->     "ip" : "0.0.0.0",
->     "difficulty" : {
->         "proof-of-work" : 0.00024414,
->         "proof-of-stake" : 0.00024414
->     },
->     "coinsupply" : 33017974,
->     "blocksperhour" : 0,
->     "testnet" : false,
->     "keypoololdest" : 1516548302,
->     "keypoolsize" : 101,
->     "paytxfee" : 0.00010000,
->     "mininput" : 0.00001000,
->     "errors" : ""
-> }
+   solarcoind getinfo
+   {
+        "version" : "v2.1.8.0",
+        "protocolversion" : 70005,
+        "walletversion" : 60001,
+        "balance" : 0.00000000,
+        "newmint" : 0.00000000,
+        "stake" : 0.00000000,
+        "blocks" : 0,
+        "timeoffset" : 0,
+        "connections" : 0,
+        "proxy" : "",
+        "ip" : "0.0.0.0",
+        "difficulty" : {
+         "proof-of-work" : 0.00024414,
+         "proof-of-stake" : 0.00024414
+       },
+        "coinsupply" : 33017974,
+        "blocksperhour" : 0,
+        "testnet" : false,
+        "keypoololdest" : 1516548302,
+        "keypoolsize" : 101,
+        "paytxfee" : 0.00010000,
+        "mininput" : 0.00001000,
+        "errors" : ""
+    }
 
 **FEW NOTES:**
 1)  Error: couldn't connect to server, it just means the program is still starting up, keep trying every 30 seconds until it works. If you have another instance of solarcoind running also throws an error.
