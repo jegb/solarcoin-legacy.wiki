@@ -43,8 +43,8 @@ CTRL+X, Enter & Y to save
 
 NOTE:  This is going to take a some time, go and brew some nice coffee
 
-   sudo strip solarcoind
-   hardening-check solarcoind
+    sudo strip solarcoind
+    hardening-check solarcoind
 
 The output should look like:
 
