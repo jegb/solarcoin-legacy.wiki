@@ -38,7 +38,7 @@ CTRL+X, Enter & Y to save
 
     cd
     git clone https://github.com/jegb/solarcoin-legacy.git
-    cd solarcoin/src
+    cd solarcoin-legacy/src
     sudo make -f makefile.unix -e PIE=1
 
 NOTE:  This is going to take a some time, go and brew some nice coffee
@@ -146,5 +146,3 @@ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
 OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
 ARISING FROM, OUT OF OR IN CONNECTION WITH USE OR OTHER DEALINGS.
-
-![Size comparison with RPi3](https://github.com/jegb/solarcoin-legacy/blob/jegb-patch-rock64/rock64.jpg)
