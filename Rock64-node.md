@@ -30,6 +30,17 @@ uncomment (remove the # symbol) from this line
 
 CTRL+X, Enter & Y to save
 
+Install libleveldb
+
+    git clone https://github.com/google/leveldb.git
+    cd leveldb/
+Edit make file adding -fPIE on CFLAGS
+
+    make
+    sudo scp out-static/lib* out-shared/lib* /usr/local/lib/
+    cd include/
+    sudo scp -r leveldb /usr/local/include/
+    sudo ldconfig
     sudo reboot  
 
 ** you will lose connection, thats ok, log back in to continue via ssh **
