@@ -30,17 +30,6 @@ uncomment (remove the # symbol) from this line
 
 CTRL+X, Enter & Y to save
 
-Install libleveldb
-
-    git clone https://github.com/google/leveldb.git
-    cd leveldb/
-Edit make file adding -fPIE on CFLAGS
-
-    make
-    sudo scp out-static/lib* out-shared/lib* /usr/local/lib/
-    cd include/
-    sudo scp -r leveldb /usr/local/include/
-    sudo ldconfig
     sudo reboot  
 
 ** you will lose connection, thats ok, log back in to continue via ssh **
@@ -50,6 +39,13 @@ Edit make file adding -fPIE on CFLAGS
     cd
     git clone https://github.com/jegb/solarcoin-legacy.git
     cd solarcoin-legacy/src
+
+Fix leveldb issue of atomic_pointer.h for ARM64 as described [in here](https://github.com/myf/leveldown/commit/39a72408b555ab898e0c6c95c8125934870cc532)
+
+    nano leveldb/port/atomic_pointer.h
+
+make the additions as described above and CTRL+X, Enter & Y to save.
+
     sudo make -f makefile.unix -e PIE=1
 
 NOTE:  This is going to take a some time, go and brew some nice coffee
